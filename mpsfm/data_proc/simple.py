@@ -46,8 +46,10 @@ class SimpleParser(BaseDatasetParser):
         self.imnames = imnames
         if intrinsics_pth is None:
             intrinsics_pth = Path(data_dir) / "intrinsics.yaml"
-            with open(intrinsics_pth, encoding="utf-8") as f:
-                intrinsics = yaml.safe_load(f)
+        
+        # Load intrinsics file (custom or default) - without this, custom intrinsics would not work
+        with open(intrinsics_pth, encoding="utf-8") as f:
+            intrinsics = yaml.safe_load(f)
         if len(intrinsics) == 1:
             assert intrinsics[1]["images"] == "all" or (
                 isinstance(intrinsics[1]["images"], list) and len(intrinsics[1]["images"]) == len(self.imnames)
@@ -77,8 +79,8 @@ class SimpleParser(BaseDatasetParser):
             )
             self.rec.add_camera(camera)
 
-            for imanme in images:
-                self.rec.add_image(pycolmap.Image(name=imanme, camera_id=camid, image_id=image_id))
+            for imname in images:
+                self.rec.add_image(pycolmap.Image(name=imname, camera_id=camid, image_id=image_id))
                 image_id += 1
 
         self.rgb_dir = rgb_dir

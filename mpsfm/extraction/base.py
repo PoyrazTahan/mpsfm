@@ -236,7 +236,7 @@ class Extraction(BaseClass):
     def extract_pairs(self, pairs_type):
         """Extract pairs for matching."""
         print(f"Extracting {pairs_type} pairs...")
-        if "example" in str(self.sfm_outputs_dir):  # release
+        if not any(bench in str(self.sfm_outputs_dir) for bench in ["eth3d", "smerf"]):
             base = Path(self.cache_dir)
         else:
             base = Path(

@@ -25,6 +25,8 @@ class SimpleTest(BaseClass):
         data_dir = Path(data_dir)
         cache_dir = Path(cache_dir) if cache_dir is not None else None
         images_dir = Path(images_dir) if images_dir is not None else None
+        intrinsics_pth = Path(intrinsics_pth) if intrinsics_pth is not None else None
+        refrec_dir = Path(refrec_dir) if refrec_dir is not None else None
 
         scene_parser = SimpleParser(
             data_dir=data_dir,

@@ -13,7 +13,7 @@ parser.add_argument("--images_dir", type=str, help="Images directory")
 parser.add_argument(
     "--imnames", type=str, nargs="*", help="List of image names to process. Leave empty to process all images"
 )
-parser.add_argument("--intrinsics_pth", type=str, default=None, help="Path to intrinsics .yaml file")
+parser.add_argument("--intrinsics_path", type=str, default=None, help="Path to intrinsics .yaml file")
 parser.add_argument("--refrec_dir", type=str, default=None, help="Path to reference reconstruction")
 parser.add_argument("--cache_dir", type=str, default=None, help="Path to cache directory")
 parser.add_argument("-e", "--extract", nargs="*", type=str, default=[], help="List of priors to force reextract")
@@ -28,7 +28,7 @@ conf.verbose = args.verbose
 experiment = SimpleTest(conf)
 mpsfm_rec = experiment(
     imnames=args.imnames,
-    intrinsics_pth=args.intrinsics_pth,
+    intrinsics_pth=args.intrinsics_path,
     refrec_dir=args.refrec_dir,
     cache_dir=args.cache_dir,
     data_dir=args.data_dir,
